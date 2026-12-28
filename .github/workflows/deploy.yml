@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install node and pnpm (versions from mise.toml)
-        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - name: Install dependencies
@@ -47,7 +47,7 @@ jobs:
           # variable when moving to a custom domain (defaults to the org site).
           SITE_URL: ${{ vars.SITE_URL }}
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: build
           # Publish build/.well-known/ (llms.txt, security.txt).
