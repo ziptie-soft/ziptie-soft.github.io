@@ -5,8 +5,8 @@
 (() => {
   const script = document.currentScript;
   if (!script) return;
-  const home = script.dataset.home || '/';
-  const supported = (script.dataset.locales || '').split(',');
+  const home = script.dataset['home'] || '/';
+  const supported = (script.dataset['locales'] || '').split(',');
   try {
     if (
       document.referrer &&
@@ -22,7 +22,7 @@
     ? navigator.languages
     : [navigator.language];
   for (const tag of wanted) {
-    const lang = String(tag).toLowerCase().split('-')[0];
+    const lang = String(tag).toLowerCase().split('-')[0] ?? '';
     if (lang === 'en') return;
     if (supported.includes(lang)) {
       location.replace(

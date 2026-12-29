@@ -8,6 +8,7 @@
     prefixedLocales,
     type Locale,
   } from '#lib/i18n/locales.js';
+  import redirectJs from '#lib/locale-redirect.js?raw';
   import { serializeJsonLd } from '#lib/seo.js';
   import { absUrl, href } from '#lib/urls.js';
 
@@ -33,11 +34,14 @@
 
   const canonical = $derived(absUrl(locale, rest));
   const ogImage = `${SITE_URL}og-image.png`;
-  /** Browser-language redirect, only on default-locale pages (see static/locale-redirect.js). */
+  /**
+   * Browser-language redirect, only on default-locale pages. Inlined so it
+   * runs before first paint without a render-blocking request; its CSP hash is
+   * added in vite.config.ts from the same file.
+   */
   const redirect = $derived(
     locale === defaultLocale
-      ? `<script src="${asset('locale-redirect.js')}" data-home="${href(defaultLocale)}" data-locales="${prefixedLocales.join(',')}"></` +
-          'script>'
+      ? `<script data-home="${href(defaultLocale)}" data-locales="${prefixedLocales.join(',')}">${redirectJs}${['</', 'script>'].join('')}`
       : '',
   );
   /** Assembles the obfuscated e-mail and legal details (static/reveal.js). */

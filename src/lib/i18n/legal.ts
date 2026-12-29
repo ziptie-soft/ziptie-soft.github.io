@@ -78,7 +78,7 @@ const en: LegalMessages = {
   privacy: {
     title: 'Privacy notice',
     description:
-      'How the ZipTie Soft website handles personal data: no cookies, no analytics, hosting on GitHub Pages and Cloudflare, and your GDPR rights.',
+      'How the ZipTie Soft website handles personal data: no cookies, cookieless statistics, hosting on GitHub Pages and Cloudflare, and your GDPR rights.',
     controllerTitle: 'Controller',
     controllerText:
       'The controller of personal data processed on this website is:',
@@ -86,7 +86,13 @@ const en: LegalMessages = {
       {
         title: 'In short',
         body: [
-          'This website uses no cookies, analytics, tracking, advertising or contact forms, and stores nothing on your device. The only personal data processed are the technical data your browser sends when it loads a page, and whatever you send us by e-mail.',
+          'This website uses no cookies, tracking, advertising or contact forms, and stores nothing on your device. The only personal data processed are the technical data your browser sends when it loads a page, and whatever you send us by e-mail. Visits are counted with cookieless, aggregate statistics.',
+        ],
+      },
+      {
+        title: 'Web analytics',
+        body: [
+          'We use Cloudflare Web Analytics to count visits and measure page performance. Its script sets no cookies, uses no local storage and does not fingerprint or track you across sites; it sends the visited page, referrer, browser type and timing data, and Cloudflare reports them to us only as aggregate statistics. The legal basis is our legitimate interest in understanding how the site is used and keeping it fast (Art. 6(1)(f) GDPR).',
         ],
       },
       {
@@ -163,7 +169,7 @@ const es: LegalMessages = {
   privacy: {
     title: 'Política de privacidad',
     description:
-      'Cómo trata los datos personales el sitio de ZipTie Soft: sin cookies ni analítica, alojamiento en GitHub Pages y Cloudflare, y sus derechos según el RGPD.',
+      'Cómo trata los datos personales el sitio de ZipTie Soft: sin cookies, estadísticas anónimas agregadas, alojamiento en GitHub Pages y Cloudflare, y sus derechos según el RGPD.',
     controllerTitle: 'Responsable del tratamiento',
     controllerText:
       'El responsable del tratamiento de los datos personales en este sitio es:',
@@ -171,7 +177,13 @@ const es: LegalMessages = {
       {
         title: 'En resumen',
         body: [
-          'Este sitio no utiliza cookies, analítica, seguimiento, publicidad ni formularios de contacto, y no guarda nada en su dispositivo. Solo se tratan los datos técnicos que su navegador envía al cargar una página y lo que nos envíe por correo electrónico.',
+          'Este sitio no utiliza cookies, seguimiento, publicidad ni formularios de contacto, y no guarda nada en su dispositivo. Solo se tratan los datos técnicos que su navegador envía al cargar una página y lo que nos envíe por correo electrónico. Las visitas se cuentan con estadísticas agregadas sin cookies.',
+        ],
+      },
+      {
+        title: 'Analítica web',
+        body: [
+          'Utilizamos Cloudflare Web Analytics para contar las visitas y medir el rendimiento de las páginas. Su script no usa cookies ni almacenamiento local y no crea huellas digitales ni le sigue entre sitios; envía la página visitada, la página de referencia, el tipo de navegador y datos de tiempos de carga, y Cloudflare nos los muestra solo como estadísticas agregadas. La base jurídica es nuestro interés legítimo en saber cómo se usa el sitio y mantenerlo rápido (art. 6.1.f del RGPD).',
         ],
       },
       {
@@ -248,7 +260,7 @@ const de: LegalMessages = {
   privacy: {
     title: 'Datenschutzerklärung',
     description:
-      'Wie die Website von ZipTie Soft mit personenbezogenen Daten umgeht: keine Cookies, keine Analyse, Hosting über GitHub Pages und Cloudflare, Ihre Rechte nach der DSGVO.',
+      'Wie die Website von ZipTie Soft mit personenbezogenen Daten umgeht: keine Cookies, cookielose Statistik, Hosting über GitHub Pages und Cloudflare, Ihre Rechte nach der DSGVO.',
     controllerTitle: 'Verantwortlicher',
     controllerText:
       'Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:',
@@ -256,7 +268,13 @@ const de: LegalMessages = {
       {
         title: 'Kurz gesagt',
         body: [
-          'Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge, keine Werbung und keine Kontaktformulare und speichert nichts auf Ihrem Gerät. Verarbeitet werden nur die technischen Daten, die Ihr Browser beim Laden einer Seite übermittelt, und das, was Sie uns per E-Mail senden.',
+          'Diese Website verwendet keine Cookies, kein Tracking, keine Werbung und keine Kontaktformulare und speichert nichts auf Ihrem Gerät. Verarbeitet werden nur die technischen Daten, die Ihr Browser beim Laden einer Seite übermittelt, und das, was Sie uns per E-Mail senden. Besuche werden cookielos und nur in zusammengefasster Form gezählt.',
+        ],
+      },
+      {
+        title: 'Webanalyse',
+        body: [
+          'Wir nutzen Cloudflare Web Analytics, um Besuche zu zählen und die Ladezeiten der Seiten zu messen. Das Skript setzt keine Cookies, nutzt keinen lokalen Speicher und erstellt weder Fingerabdrücke noch verfolgt es Sie über Websites hinweg; es übermittelt die aufgerufene Seite, die verweisende Seite, den Browsertyp und Ladezeitdaten, die Cloudflare uns nur als zusammengefasste Statistik anzeigt. Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung der Website zu verstehen und sie schnell zu halten (Art. 6 Abs. 1 lit. f DSGVO).',
         ],
       },
       {
@@ -333,7 +351,7 @@ const fr: LegalMessages = {
   privacy: {
     title: 'Politique de confidentialité',
     description:
-      'Comment le site de ZipTie Soft traite les données personnelles : ni cookies ni mesure d’audience, hébergement sur GitHub Pages et Cloudflare, vos droits selon le RGPD.',
+      'Comment le site de ZipTie Soft traite les données personnelles : sans cookies, statistiques agrégées, hébergement sur GitHub Pages et Cloudflare, vos droits selon le RGPD.',
     controllerTitle: 'Responsable du traitement',
     controllerText:
       'Le responsable du traitement des données personnelles sur ce site est :',
@@ -341,7 +359,13 @@ const fr: LegalMessages = {
       {
         title: 'En bref',
         body: [
-          'Ce site n’utilise ni cookies, ni outils de mesure d’audience ou de suivi, ni publicité, ni formulaire de contact, et n’enregistre rien sur votre appareil. Seules sont traitées les données techniques que votre navigateur transmet au chargement d’une page et ce que vous nous envoyez par e-mail.',
+          'Ce site n’utilise ni cookies, ni outils de suivi, ni publicité, ni formulaire de contact, et n’enregistre rien sur votre appareil. Seules sont traitées les données techniques que votre navigateur transmet au chargement d’une page et ce que vous nous envoyez par e-mail. Les visites sont comptées sous forme de statistiques agrégées, sans cookies.',
+        ],
+      },
+      {
+        title: 'Mesure d’audience',
+        body: [
+          'Nous utilisons Cloudflare Web Analytics pour compter les visites et mesurer les performances des pages. Son script ne dépose aucun cookie, n’utilise pas le stockage local et ne réalise ni empreinte numérique ni suivi entre sites ; il transmet la page consultée, la page de provenance, le type de navigateur et des données de temps de chargement, que Cloudflare ne nous présente que sous forme de statistiques agrégées. La base légale est notre intérêt légitime à comprendre l’utilisation du site et à le garder rapide (art. 6, par. 1, point f du RGPD).',
         ],
       },
       {
@@ -418,7 +442,7 @@ const pl: LegalMessages = {
   privacy: {
     title: 'Polityka prywatności',
     description:
-      'Jak serwis ZipTie Soft przetwarza dane osobowe: bez plików cookie i analityki, hosting w GitHub Pages i Cloudflare, Państwa prawa wynikające z RODO.',
+      'Jak serwis ZipTie Soft przetwarza dane osobowe: bez plików cookie, zbiorcze statystyki, hosting w GitHub Pages i Cloudflare, Państwa prawa wynikające z RODO.',
     controllerTitle: 'Administrator danych',
     controllerText:
       'Administratorem danych osobowych przetwarzanych w serwisie jest:',
@@ -426,7 +450,13 @@ const pl: LegalMessages = {
       {
         title: 'W skrócie',
         body: [
-          'Serwis nie używa plików cookie, narzędzi analitycznych ani śledzących, reklam ani formularzy kontaktowych i niczego nie zapisuje na Państwa urządzeniu. Przetwarzane są wyłącznie dane techniczne, które przeglądarka przesyła przy wczytywaniu strony, oraz treści przesłane nam e-mailem.',
+          'Serwis nie używa plików cookie, narzędzi śledzących, reklam ani formularzy kontaktowych i niczego nie zapisuje na Państwa urządzeniu. Przetwarzane są wyłącznie dane techniczne, które przeglądarka przesyła przy wczytywaniu strony, oraz treści przesłane nam e-mailem. Odwiedziny liczymy w formie zbiorczych statystyk, bez plików cookie.',
+        ],
+      },
+      {
+        title: 'Statystyki odwiedzin',
+        body: [
+          'Korzystamy z Cloudflare Web Analytics, aby liczyć odwiedziny i mierzyć szybkość wczytywania stron. Skrypt nie zapisuje plików cookie ani danych w pamięci przeglądarki, nie tworzy odcisku przeglądarki i nie śledzi Państwa między serwisami; przesyła adres odwiedzanej strony, stronę odsyłającą, typ przeglądarki i dane o czasie wczytywania, które Cloudflare udostępnia nam wyłącznie jako zbiorcze statystyki. Podstawą prawną jest nasz prawnie uzasadniony interes w poznaniu sposobu korzystania z serwisu i utrzymaniu jego szybkości (art. 6 ust. 1 lit. f RODO).',
         ],
       },
       {
