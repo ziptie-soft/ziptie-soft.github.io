@@ -1,10 +1,6 @@
 name: Deploy
 
 # Builds the static site and publishes it to GitHub Pages on every push to main.
-# The same branch is pushed to ziptie-soft/ziptie-soft.github.io and
-# ziptie-soft/.github (org profile README in profile/), but only the former
-# publishes: both share the ziptie.software domain, and two Pages deployments
-# of the same commit block each other ("in progress deployment").
 on:
   push:
     branches: [main]
@@ -19,7 +15,6 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'ziptie-soft/ziptie-soft.github.io'
     name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -43,10 +38,9 @@ jobs:
       - name: Build
         run: mise run build
         env:
-          # Sub-path this repository's Pages site is served from ("" or "/.github").
+          # Sub-path the Pages site is served from ("" on the custom domain).
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          # Canonical URL shared by every mirror; set the SITE_URL repository
-          # variable when moving to a custom domain (defaults to the org site).
+          # Canonical URL; defaults to https://ziptie.software (vite.config.ts).
           SITE_URL: ${{ vars.SITE_URL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -58,7 +52,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: github.repository == 'ziptie-soft/ziptie-soft.github.io' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

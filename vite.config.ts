@@ -6,12 +6,10 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 // Sub-path the build is served from. CI feeds it from actions/configure-pages
-// (base_path), so the same build works on <org>.github.io, a project path such
-// as /.github, or a custom domain. Must start with `/` and not end with one.
+// (base_path): empty on the custom domain. Must start with `/` and not end with one.
 const basePath = process.env['BASE_PATH'] ?? '';
-// Canonical site URL: canonical links, JSON-LD, sitemap. Every deployment
-// (including the mirror under ziptie.software/.github/) points here, so
-// search engines index one copy. Empty means "use the primary site".
+// Canonical site URL: canonical links, JSON-LD, sitemap. Empty means
+// "use the primary site".
 const siteOrigin = (
   process.env['SITE_URL'] || 'https://ziptie.software'
 ).replace(/\/+$/, '');
