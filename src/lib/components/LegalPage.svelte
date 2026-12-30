@@ -11,10 +11,10 @@
   import {
     entityRows,
     formatRevised,
-    legalDetails,
     legalDescription,
     legalRest,
     legalTitle,
+    ownerTemplate,
     postalAddress,
     type LegalPage,
   } from '#lib/legal.js';
@@ -65,7 +65,7 @@
           <dt>{row.label}</dt>
           <dd>
             {#if row.private}
-              <Revealed value={row.value} fallback={l.hidden} />
+              <Revealed template={row.value} fallback={l.hidden} />
             {:else}
               {row.value}
             {/if}
@@ -85,9 +85,9 @@
       <h2 id="controller-title">{l.privacy.controllerTitle}</h2>
       <p>{l.privacy.controllerText}</p>
       <address>
-        <Revealed value={legalDetails().owner} fallback={l.hidden} />
+        <Revealed template={ownerTemplate} fallback={l.hidden} />
         ({company.name})<br />
-        <Revealed value={postalAddress(locale)} fallback={l.hidden} /><br />
+        <Revealed template={postalAddress(locale)} fallback={l.hidden} /><br />
         <EmailLink label={m.contact.email} /> ·
         <a href={href(locale, legalRest('legal'))}>{l.links.notice}</a>
       </address>

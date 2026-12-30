@@ -80,6 +80,7 @@ export default defineConfig({
           '/.well-known/security.txt',
           '/.well-known/api-catalog',
           '/openapi.json',
+          '/entity.png',
         ],
         handleHttpError: 'fail',
       },

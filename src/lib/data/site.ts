@@ -30,25 +30,13 @@ export const company = {
 /**
  * Business behind the site, as registered in Poland (CEIDG sole
  * proprietorship; confirmed in VIES). Shown on the legal notice and as the
- * data controller in the privacy notice.
- *
- * Personal fields are stored reversed (by code point; read them through
- * `legalDetails()` in #lib/legal.js) so the plain values never appear in any
- * built file, including the client bundle that embeds this module. To edit,
- * reverse the new value: `[...'value'].reverse().join('')`.
+ * data controller in the privacy notice. The personal fields live in
+ * #lib/server/legal-details.ts, which only the build-time PNG imports.
  */
 export const legalEntity = {
-  owner: 'voneruK rdnaskelO',
-  address: {
-    street: '32/6 yhcuaZ ajezrdnA .lu',
-    postalCode: '432-13',
-    city: 'wókarK',
-    country: 'PL',
-  },
-  nip: '9500052776',
-  vatEu: '9500052776LP',
-  /** e-Doręczenia address (AE:PL-…), reversed like the fields above; shown when set. */
-  eDelivery: undefined as string | undefined,
+  address: { country: 'PL' },
+  /** Whether the notice lists an e-Doręczenia address (set in legal-details.ts). */
+  hasEDelivery: false,
   /** Date the legal and privacy texts were last revised (ISO). */
   revised: '2026-12-29',
 } as const;

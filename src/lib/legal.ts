@@ -2,7 +2,7 @@
 import { legalEntity } from '#lib/data/site.js';
 import { t, tLegal } from '#lib/i18n/index.js';
 import type { Locale } from '#lib/i18n/locales.js';
-import { reverse } from '#lib/reveal.js';
+import type { DetailKey } from '#lib/server/legal-details.js';
 import { absUrl } from '#lib/urls.js';
 
 export const legalPages = ['legal', 'privacy'] as const;
@@ -18,42 +18,28 @@ export const legalDescription = (locale: Locale, page: LegalPage): string =>
     ? tLegal(locale).notice.description
     : tLegal(locale).privacy.description;
 
-/** Plain values of the reversed personal fields in `legalEntity`. */
-export function legalDetails(): {
-  owner: string;
-  street: string;
-  postalCode: string;
-  city: string;
-  nip: string;
-  vatEu: string;
-  eDelivery: string | undefined;
-} {
-  const e = legalEntity;
-  return {
-    owner: reverse(e.owner),
-    street: reverse(e.address.street),
-    postalCode: reverse(e.address.postalCode),
-    city: reverse(e.address.city),
-    nip: reverse(e.nip),
-    vatEu: reverse(e.vatEu),
-    eDelivery: e.eDelivery ? reverse(e.eDelivery) : undefined,
-  };
-}
+/** Placeholder for a personal field (#lib/server/legal-details.js), filled by static/reveal.js. */
+const field = (key: DetailKey): string => `{${key}}`;
 
-/** Postal address on one line, with the country name in the page language. */
+/**
+ * Postal address on one line as a reveal template, with the country name in
+ * the page language.
+ */
 export function postalAddress(locale: Locale): string {
-  const d = legalDetails();
   const code = legalEntity.address.country;
   const country = new Intl.DisplayNames([locale], { type: 'region' }).of(code);
-  return `${d.street}, ${d.postalCode} ${d.city}, ${country ?? code}`;
+  return `${field('street')}, ${field('postalCode')} ${field('city')}, ${country ?? code}`;
 }
+
+export const ownerTemplate = field('owner');
 
 export interface EntityRow {
   label: string;
   value: string;
   /**
-   * Personal data: kept out of crawlable output. HTML carries it obfuscated
-   * (assembled by static/reveal.js); Markdown, JSON-LD and llms.txt omit it.
+   * Personal data: kept out of crawlable output. `value` is then a reveal
+   * template that static/reveal.js fills from the PNG; Markdown, JSON-LD and
+   * llms.txt omit it.
    */
   private: boolean;
 }
@@ -61,18 +47,17 @@ export interface EntityRow {
 /** Identification rows of the legal notice; contact details are rendered separately. */
 export function entityRows(locale: Locale): readonly EntityRow[] {
   const l = tLegal(locale).notice;
-  const d = legalDetails();
   return [
-    { label: l.labels.provider, value: d.owner, private: true },
+    { label: l.labels.provider, value: ownerTemplate, private: true },
     { label: l.labels.form, value: l.formValue, private: false },
     { label: l.labels.address, value: postalAddress(locale), private: true },
-    { label: l.labels.nip, value: d.nip, private: true },
-    { label: l.labels.vatEu, value: d.vatEu, private: true },
-    ...(d.eDelivery
+    { label: l.labels.nip, value: field('nip'), private: true },
+    { label: l.labels.vatEu, value: field('vatEu'), private: true },
+    ...(legalEntity.hasEDelivery
       ? [
           {
             label: l.labels.eDelivery,
-            value: d.eDelivery,
+            value: field('eDelivery'),
             private: true,
           },
         ]

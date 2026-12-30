@@ -44,8 +44,8 @@
       ? `<script data-home="${href(defaultLocale)}" data-locales="${prefixedLocales.join(',')}">${redirectJs}${['</', 'script>'].join('')}`
       : '',
   );
-  /** Assembles the obfuscated e-mail and legal details (static/reveal.js). */
-  const reveal = `<script src="${asset('reveal.js')}" defer>${['</', 'script>'].join('')}`;
+  /** Assembles the obfuscated e-mail and the PNG-encoded legal details (static/reveal.js). */
+  const reveal = `<script src="${asset('reveal.js')}" data-details="${resolve('/entity.png')}" defer>${['</', 'script>'].join('')}`;
   const script = $derived(
     `<script type="application/ld+json">${serializeJsonLd(jsonLd)}</` +
       'script>',
